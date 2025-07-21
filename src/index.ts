@@ -21,16 +21,36 @@ server.tool(
   },
 
   async () => {
-    const booksInfo = await getAllBookRecods();
-    const formattedBooksInfo = booksInfo.map(formatBookRecord).join("\n");
-    return {
-      content: [
-        {
-          type: "text",
-          text: formattedBooksInfo,
-        },
-      ],
-    };
+    try {
+      const booksInfo = await getAllBookRecods();
+
+      // booksInfoがnullや未定義の場合のチェック
+      if (!booksInfo || !Array.isArray(booksInfo)) {
+        throw new Error("書籍データの取得に失敗しました");
+      }
+
+      const formattedBooksInfo = booksInfo.map(formatBookRecord).join("\n");
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: formattedBooksInfo,
+          },
+        ],
+      };
+    } catch (error) {
+      console.error("書籍情報の取得中にエラーが発生しました:", error);
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: "申し訳ございませんが、書籍情報の取得中にエラーが発生しました。しばらく時間をおいて再度お試しください。",
+          },
+        ],
+      };
+    }
   }
 );
 
