@@ -1,27 +1,27 @@
-# Kintone Book Management MCP Application
+# Kintone 書籍管理 MCP アプリケーション
 
-This project is a Kintone book management application that exposes a tool via the Model Context Protocol (MCP).
+このプロジェクトは、Model Context Protocol (MCP) を介してツールを公開する Kintone 書籍管理アプリケーションです。
 
-## Setup
+## セットアップ
 
-To set up the project, follow these steps:
+プロジェクトをセットアップするには、以下の手順に従ってください。
 
-1.  **Clone the repository:**
+1.  **リポジトリのクローン:**
 
     ```bash
     git clone <repository-url>
     cd kintone-bookmanage-mcp
     ```
 
-2.  **Install dependencies:**
+2.  **依存関係のインストール:**
 
     ```bash
     npm install
     ```
 
-3.  **Configure environment variables:**
+3.  **環境変数の設定:**
 
-    Create a `.env` file in the root directory of the project with the following variables:
+    プロジェクトのルートディレクトリに `.env` ファイルを作成し、以下の変数を設定します。
 
     ```
     KINTONE_BASE_URL=YOUR_KINTONE_BASE_URL
@@ -30,34 +30,46 @@ To set up the project, follow these steps:
     KINTONE_REQUEST_FIELDS=YOUR_KINTONE_REQUEST_FIELDS
     ```
 
-    Replace the placeholder values with your actual Kintone environment details.
+    プレースホルダーの値を実際の Kintone 環境の詳細に置き換えてください。
 
-## Running the Application
+## アプリケーションの実行
 
-To run the application, you need to build it first and then start the server.
+アプリケーションを実行するには、まずビルドしてからサーバーを起動する必要があります。
 
-1.  **Build the project:**
+1.  **プロジェクトのビルド:**
 
     ```bash
     npm run build
     ```
 
-2.  **Start the server:**
+2.  **サーバーの起動:**
 
     ```bash
     node build/index.js
     ```
 
-    The server will run and expose the MCP tool.
+    サーバーが起動し、MCP ツールが公開されます。
 
-## Usage
+## 使用方法
 
-This application exposes a tool named `get-book-information` which can be called using `mcp-cli` (if installed globally) or by interacting with the `build/index.js` directly.
+このアプリケーションは `get-book-information` という名前のツールを公開しており、`mcp-cli` (グローバルにインストールされている場合) を使用するか、`build/index.js` と直接やり取りすることで呼び出すことができます。
 
-To call the `get-book-information` tool (assuming `mcp-cli` is available and configured):
+`get-book-information` ツールを呼び出すには (`mcp-cli` が利用可能で設定されていると仮定します):
 
 ```bash
 mcp-cli call get-book-information
 ```
 
-This will fetch book records from your Kintone application and return formatted information.
+これにより、Kintone アプリケーションから書籍レコードがフェッチされ、フォーマットされた情報が返されます。
+
+## Claude Desktopの設定例
+```
+{
+  "mcpServers": {
+    "books": {
+      "command": "node",
+      "args": ["/Users/tairiku/dev/kintone-bookmanage-mcp-stdin/build/index.js"]
+    }
+	}
+}
+```
