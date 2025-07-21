@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { getAllBookRecods, formatBookRecord} from "./apiClient.js";
+import { getAllBookRecods, formatBookRecord } from "./apiClient.js";
 
 const server = new McpServer({
   name: "book management",
@@ -17,20 +17,20 @@ server.tool(
   {
     type: "object",
     properties: {},
-    required: []
+    required: [],
   },
 
-  async (extra) => {
-    const booksInfo = await getAllBookRecods()
+  async () => {
+    const booksInfo = await getAllBookRecods();
     const formattedBooksInfo = booksInfo.map(formatBookRecord).join("\n");
     return {
       content: [
         {
           type: "text",
           text: formattedBooksInfo,
-        }
-      ]
-    }
+        },
+      ],
+    };
   }
 );
 
