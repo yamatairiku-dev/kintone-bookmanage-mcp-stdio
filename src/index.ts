@@ -2,7 +2,6 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { getAllBookRecods, formatBookRecord} from "./apiClient.js";
 
-// Create server instance
 const server = new McpServer({
   name: "book management",
   version: "1.0.0",
@@ -12,7 +11,6 @@ const server = new McpServer({
   },
 });
 
-// Register weather tools
 server.tool(
   "get-book-information",
   "Get book information in the Information Systems Department",
