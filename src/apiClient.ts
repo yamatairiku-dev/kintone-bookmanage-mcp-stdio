@@ -1,14 +1,20 @@
 import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 dotenv.config({
-  path: '/Users/tairiku/dev/kintone-bookmanage-mcp/.env',
-  quiet: true,
+  path: resolve(__dirname, '../.env'),
+  quiet: true
 });
 
 import { KintoneRestAPIClient } from '@kintone/rest-api-client'
 import { BookRecord, KintoneResponse } from './types.js'
 
 const { KINTONE_BASE_URL, KINTONE_API_TOKEN, KINTONE_APP_ID, KINTONE_REQUEST_FIELDS } = process.env;
+
 
 if (!KINTONE_BASE_URL || !KINTONE_API_TOKEN || !KINTONE_APP_ID || !KINTONE_REQUEST_FIELDS) {
   throw new Error('Required environment variables are not set.');
