@@ -2,6 +2,10 @@
 
 このプロジェクトは、Model Context Protocol (MCP) を介してツールを公開する Kintone 書籍管理アプリケーションです。
 
+<a href="https://glama.ai/mcp/servers/@yamatairiku-dev/kintone-bookmanage-mcp-stdin">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@yamatairiku-dev/kintone-bookmanage-mcp-stdin/badge" alt="Kintone Book Management Tool MCP server" />
+</a>
+
 ## セットアップ
 
 プロジェクトをセットアップするには、以下の手順に従ってください。
